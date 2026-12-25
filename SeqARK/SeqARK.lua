@@ -429,11 +429,11 @@ local function All()
 end
 
 local header = CreateFrame('Frame', nil, nil, 'SecureHandlerBaseTemplate')
--- The keys belong to SeqARK only while you are on foot. On a mount, in a vehicle or with an
--- override bar (skyriding, quests) the keys go back to the action bar, which then holds the
--- mount's or vehicle's buttons. A secure state driver does the switch, so it also works in
+-- The keys belong to SeqARK only while you are on foot. On a mount, in a vehicle, with an
+-- override bar (skyriding, quests) or in a pet battle the keys go back to the action bar, which
+-- then holds the mount's, vehicle's or battle pet's buttons. A secure state driver does the switch, so it also works in
 -- combat; the keys and their buttons are kept as attributes for it (key1/target1, ...).
-local RELEASE = '[mounted][vehicleui][overridebar][possessbar] off; on'
+local RELEASE = '[mounted][vehicleui][overridebar][possessbar][petbattle] off; on'
 local owner = CreateFrame('Frame', nil, nil, 'SecureHandlerStateTemplate')
 owner:SetAttribute('_onstate-seqark', [[
 	self:ClearBindings()
@@ -453,7 +453,7 @@ local buttons, relays, info = {}, {}, {}
 -- On a mount the press does nothing and the step stays: a cast would take you off the mount.
 -- (The keys are the action bar's there anyway; this covers a click from elsewhere.)
 local PRE_CLICK = [[
-	if SecureCmdOptionParse('[mounted][vehicleui][overridebar][possessbar] 1') then return false end
+	if SecureCmdOptionParse('[mounted][vehicleui][overridebar][possessbar][petbattle] 1') then return false end
 	local count = self:GetAttribute('count') or 0
 	if count == 0 then return false end
 	local step = self:GetAttribute('step') or 1
@@ -488,8 +488,10 @@ local function Keys(spec)
 end
 
 local function CurrentSpec()
-	local index = GetSpecialization and GetSpecialization()
-	return index and GetSpecializationInfo(index)
+	-- The global GetSpecialization and GetSpecializationInfo are deprecated fallbacks that can be missing.
+	local index = C_SpecializationInfo.GetSpecialization()
+	if not index or index == 0 then return end
+	return (C_SpecializationInfo.GetSpecializationInfo(index))
 end
 
 -- Puts the override bindings on the keys of this spec's sequences (on foot; see RELEASE).

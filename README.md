@@ -26,7 +26,7 @@ Download the zip from the [Releases](https://github.com/tenarkhq/seqark/releases
 - **Built-in sequences** for Retribution Paladin, Unholy and Frost Death Knight, Havoc and Devourer Demon Hunter, Enhancement and Elemental Shaman. Built-in sequences for the other classes and specializations are under development
 - **Your own sequences:** import them as text, export any sequence to share it, delete the ones you no longer need. An imported sequence with the name of a built-in one is used in its place, and the built-in one gets its key back when you delete the import
 - **Icon button:** makes a macro that shows the sequence's spell, to put on the action bar slot of the same key
-- **Safe on a mount:** on a mount, in a vehicle or with an override bar (skyriding, quest vehicles) SeqARK lets go of its keys, so their own buttons work; the keys come back when you get off, also in combat
+- **Safe on a mount:** on a mount, in a vehicle with an override bar (skyriding, quest vehicles) or in a pet battle SeqARK lets go of its keys, so their own buttons work; the keys come back afterwards, also in combat
 - **Any client language:** spells are written by ID, and SeqARK puts the spell's name in your game's language into the macro
 
 ## The window

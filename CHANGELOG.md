@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.1
+
+- Pet battles: SeqARK lets go of its keys while a pet battle runs, so the keys use your battle pet's abilities. They come back when the battle ends
+- Your specialization is read with the game's current functions. The old ones are only there for old addons and Blizzard will remove them; without them no sequence would have got its key
+
 ## 0.8.0
 
 - The built-in sequences of Death Knight, Demon Hunter and Shaman are measured again on the talent builds the top Mythic+ players use, and replaced:
