@@ -39,6 +39,7 @@ Download the zip from the [Releases](https://github.com/tenarkhq/seqark/releases
 ![The SeqARK window](assets/window.png)
 
 - Class and specialization on the left: the classes and specs that have sequences, and your current spec always
+- **Recommended talents** at the top: the talents the built-in sequences were measured with. **Apply** saves them in the game's talent list as "SeqARK Mythic+" and puts them on; your own loadouts stay as they are. When they cannot be changed (in combat, below level 90, on another spec) the line says why
 - The chosen spec's sequences on the right in two groups, **YOURS** and **BUILT IN**, with the number of steps, the source and the key
 - Click a key field and press a key to bind it; right-click it to clear it. Keys are saved per character and specialization, and you can set them for the other specs of your class too
 - Icon, Edit and Export buttons on every sequence, Delete on your own ones, a New sequence button, and an Import window that tells you why a text could not be imported
@@ -61,7 +62,7 @@ Download the zip from the [Releases](https://github.com/tenarkhq/seqark/releases
 - **Monk, Windwalker (Conduit of the Celestials)**
 - **Druid, Balance (Elune's Chosen) and Feral (Druid of the Claw)**
 
-From Warrior to Druid every specialization has ST for 1-2 targets and AE for 3+ targets. The orders are measured in SimC, all but Retribution's on the talent builds the top Mythic+ players use. With other talents the steps you do not have a spell for are left out.
+From Warrior to Druid every specialization has ST for 1-2 targets and AE for 3+ targets. The orders are measured in SimC on Mythic+ talent builds, the ones the Apply button puts on. With other talents the steps you do not have a spell for are left out.
 
 ## Writing your own
 
