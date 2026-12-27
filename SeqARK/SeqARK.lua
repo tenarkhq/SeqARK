@@ -12,7 +12,8 @@
 -- sequence's spell, to put on the action bar slot of the same key.
 --
 -- The window: /seqark, the minimap button or the game's addon menu opens it. Class and spec on
--- the left, the chosen spec's sequences on the right.
+-- the left, the chosen spec's sequences on the right, and above them the talents they were
+-- measured with and a button that puts those on.
 --
 -- The key: a click on a sequence's key field in the window and a key press binds it (or
 -- /seqark bind ST 5). It is an override binding (SetOverrideBindingClick, not
@@ -583,7 +584,7 @@ step /cast [nomod] {259489}
 	ASSA_ST = [[
 SeqARK 1
 name ST
-title Assassination (Deathstalker) Mythic+ single target (1-2 targets)
+title Assassination (Fatebound) Mythic+ single target (1-2 targets)
 spec 259
 icon {32645}
 before /targetenemy [noharm][dead]
@@ -607,7 +608,7 @@ step /cast [nomod] {32645}
 	ASSA_AE = [[
 SeqARK 1
 name AE
-title Assassination (Deathstalker) Mythic+ AoE (3+ targets)
+title Assassination (Fatebound) Mythic+ AoE (3+ targets)
 spec 259
 icon {51723}
 before /targetenemy [noharm][dead]
@@ -1170,6 +1171,36 @@ step /cast [nomod] {1079}
 }
 local ORDER = { 'ST', 'AE', 'STNOCD', 'AENOCD' }
 
+-- The talents each specialization's built-in sequences were measured with: hero talents, and the
+-- loadout in the game's own export format (no tree hash in it, so the game does not compare one).
+local TALENTS = {
+	[71] = { 'Slayer', 'CcEAAAAAAAAAAAAAAAAAAAAAAgZmZmFzYmZGAAAghphZGzMWmZmZGMmZAAAAAMWmZgJMW2GYBMgZYCZGsBmZYsNYWmZbAmZAwMMA' },
+	[72] = { 'Slayer', 'CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgGDjxMzmZmZmZMjZmZmZGzsMjxMjZzMzMAAQMW2GYBMBzwEYG2AmZYsBAAzMMmlhxgxA' },
+	[70] = { 'Templar', 'CYEAAAAAAAAAAAAAAAAAAAAAAAAAAAwoZbbmZWGzMzAAAAAAYmywwMjtxsNMz2MGjxwM2YDDAAZmptZmtZAAbAGAMmhBmxMzGWmBDjZMYA' },
+	[253] = { 'Pack Leader', 'C0PAAAAAAAAAAAAAAAAAAAAAAAMmxwCsBzwQDbAAYGPwMzsMzwMzMjZGMzYmhZGzMzYbmZYMDLDNDAAAAAAAAmHYMzAmZjAmFw2AwA' },
+	[254] = { 'Sentinel', 'C4PAAAAAAAAAAAAAAAAAAAAAAwGMwMGNWGAzgNAAAAAAAAwMmZmhZMzMmBjpZMYW22mZmZmZmZmFmZZYGAAg5BGzAgZabDGgNmZbGD' },
+	[255] = { 'Sentinel', 'C8PAAAAAAAAAAAAAAAAAAAAAAMWgBmxoxyAYmgtZmZmZGz28AAAAAAAmxMzM2mxYGzgx0MAAAADAMWWmZsgZmZMmZAYGbgxYmZzAA' },
+	[259] = { 'Fatebound', 'CMQAAAAAAAAAAAAAAAAAAAAAAYmlZmFDAAAAAAzygtZAAAAAAttNzMzMzMGLzMzsNzyMz8AmxMjxMmZMGADsAzY0YWAZbAbGAMzMDfA' },
+	[260] = { 'Trickster', 'CQQAAAAAAAAAAAAAAAAAAAAAAAgx2MMzMjZmtZmZMzMzsAmZbaZw2MAAAAAAbbzMzwMzMziZmZbAAAAYmBAjZxwQGYWYhWYjBYmBDMA' },
+	[261] = { 'Trickster', 'CUQAAAAAAAAAAAAAAAAAAAAAAAgx2MAAAAAwsMGLTMbLjxMjZMMzMzwMbzYGbbzMzMzMjBjZ2GAAAAGMGwYWMMwAziWoFbYGwMDmxA' },
+	[258] = { 'Archon', 'CIQAAAAAAAAAAAAAAAAAAAAAAMMDzAAAAAAAAAAAAwMLmxMbjxMzyMGzw2MzYmZGbIzYxMNAzAMzmZY2MAkxYBAzMgxMzMmNmZbZAmBDA' },
+	[251] = { 'Deathbringer', 'CsPAAAAAAAAAAAAAAAAAAAAAAMAzMMjZAz2MzMzMLzMjMjxYYmxgZmZmZmZmZAAAAAAAAAYMbDMgFwywEyYBzMmZGYAYYmBYmBD' },
+	[252] = { "San'layn", 'CwPAAAAAAAAAAAAAAAAAAAAAAAYmhZMGDz2MzMTzyMzYMjBAAAAAAAg5BGDDAWmhZ2MzYMjBGYGbassAYbiNMgZAMzMzMmBzMYMjB' },
+	[262] = { 'Farseer', 'CYQAAAAAAAAAAAAAAAAAAAAAAAAAAAzMbbzMGjZZbZMmhZAAAAgFzsBDYAzGTIzCAMLzMzYstYajZmtxyMzMjhFLzMLDjZmFAgBAmZMMMA' },
+	[263] = { 'Stormbringer', 'CcQAAAAAAAAAAAAAAAAAAAAAAMzMzgZmZmZmhZmZAAAAAAAAA2AsZGDbkFYGGawCAz2MmxYZZGbMzYsMzMzMGLjBAwMMmZYEYmBDGDA' },
+	[62] = { 'Sunfury', 'C4DAAAAAAAAAAAAAAAAAAAAAAMzwYZmZmFMDamxAAAwAAmZmmlllZAgYDAgNYmZYzyMmZZGjZmZmhFmZmZmBAYAAAGgZGwMAYYmZA' },
+	[63] = { 'Sunfury', 'C8DAAAAAAAAAAAAAAAAAAAAAAYGGLzMzswMzIzMGAAAGAwMz0sstMDAwmZmx2MzMzYBAAAAALmZmZAAgZMmZmZMzsMAMzQGjBMDjB' },
+	[64] = { 'Frostfire', 'CAEAAAAAAAAAAAAAAAAAAAAAAMzwYZmZmFMzEzMGzMzMWMzMzMGzsMTzMLzCAAAaBAA2AAAALAstMmZm5BYMjxM2WAAAAzMYmMGwADD' },
+	[265] = { 'Soul Harvester', 'CkQAAAAAAAAAAAAAAAAAAAAAAwMMzoZzM2mZmZWGAAwMzsMbzMzyYAgx2yADYCmhtADbDAAAGAAAzMjZMzsNGzgZmZGDzMzAAMDMA' },
+	[266] = { 'Diabolist', 'CoQAAAAAAAAAAAAAAAAAAAAAAwMzMzoZjxmZGzyAAAAAAAAGzYYBGYb0GNsYYmZZ2mZmxMAwMMmZmZAGzYMbAAgZmZmZGzwyMGwA' },
+	[267] = { 'Diabolist', 'CsQAAAAAAAAAAAAAAAAAAAAAAwMmZmpZbMMzMmtZbmZmZxMzyyYAAwMGzMzGYMjhFyAbDb0YhBAAGzwAAMzAwMmZ2AAAMzMDAAMM' },
+	[269] = { 'Conduit of the Celestials', 'C0QAAAAAAAAAAAAAAAAAAAAAAMzYMgxYZmx2MAAAAAAAAAAAALDz0MmhhBMMMzMzwsxMDzyDMBAswsNmxMzMDAgFzsMbjJIAgZMAmBYsMQMzMbG' },
+	[102] = { "Elune's Chosen", 'CYGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWoMbNMmZgxsMzMzMLMgxMLzsYMzswyMLjxMjNMAYstNzgxsNCMBAAAYhZmZGsZMjxAAwMDWGA' },
+	[103] = { 'Druid of the Claw', 'CcGAAAAAAAAAAAAAAAAAAAAAAAAAAAAwghxYmZmxsxDsMz2MzMmZGAAAAWCmNYMzomxsMzMzMGzYGAAAAAAgBAAAQzsMLzMzACsAmZAWMDGAAAzshB' },
+	[577] = { 'Aldrachi Reaver', 'CEkAAAAAAAAAAAAAAAAAAAAAAYGMzMz2MmZmxMzkxMDAAAAAAY2MmtZYmZ2mZGLzMmhZGmZZmtZwwYbjJZMzYYBAAAAAAAMzAMAAAAM' },
+	[1480] = { 'Annihilator', 'CgcBAAAAAAAAAAAAAAAAAAAAAAAWmxMzMzMzMGmBAAAAAAgxsNYGAAAAAAAAmxMMzMzMzMzMDzsYGjFZhZmZmt2mZmBwwAQgHYMDjZA' },
+}
+
 -- Reads a sequence text. Returns the sequence or nil and the reason.
 local function Parse(text)
 	local seq = { before = {}, steps = {} }
@@ -1585,6 +1616,7 @@ local C = {
 	soft = { 0.729, 0.710, 0.659 },
 	dim = { 0.435, 0.424, 0.400 },
 	red = { 1, 0.541, 0.478 },
+	green = { 0.490, 0.863, 0.541 },
 	errorBack = { 0.165, 0.078, 0.078 },
 	errorText = { 1, 0.706, 0.659 },
 }
@@ -1798,6 +1830,244 @@ local function Paste(entry)
 	if paste.exported then paste.edit:HighlightText() end
 end
 
+-- Recommended talents ----------------------------------------------------------------------
+-- Puts the build of TALENTS on your character: as a loadout of its own in the game's list, which is
+-- then loaded. Your other loadouts are never touched.
+local TalentState, ApplyTalents, WatchTalents
+do
+	local LOADOUT = 'SeqARK Mythic+'
+	local LEVEL = 90 -- the builds spend every point of this level
+	local DIGITS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+	local OLD = 'Made for an older game version'
+	local value = {}
+	for i = 1, #DIGITS do value[DIGITS:byte(i)] = i - 1 end
+	local open = false -- whether the window is open
+	local running -- the change under way: { spec, name, id, old }
+	local failed -- { spec, text }: why the last one did not go through
+	local watch = CreateFrame('Frame')
+
+	-- Reads numbers from the text, lowest bit first, six bits in each character.
+	local function Reader(text)
+		local at = 0
+		return function(bits)
+			local number = 0
+			for i = 0, bits - 1 do
+				local digit = value[text:byte(math.floor(at / 6) + 1)] or 0
+				number = number + math.floor(digit / 2 ^ (at % 6)) % 2 * 2 ^ i
+				at = at + 1
+			end
+			return number
+		end
+	end
+
+	-- The build as a list of { info, bought, choice }, ranks bought and the chosen entry; nil when
+	-- it does not fit the talent tree of the game, which a patch can change.
+	local function Wanted(spec, config)
+		local read = Reader(TALENTS[spec][2])
+		local tree = C_ClassTalents.GetTraitTreeForSpec(spec)
+		if read(8) ~= C_Traits.GetLoadoutSerializationVersion() or read(16) ~= spec or not tree then return end
+		for _ = 1, 16 do read(8) end
+		local list = {}
+		for _, node in ipairs(C_Traits.GetTreeNodes(tree)) do
+			local info = C_Traits.GetNodeInfo(config, node)
+			local want = { node = node, info = info, bought = 0 }
+			if read(1) == 1 then
+				if not info or info.ID == 0 then return end
+				want.taken = true
+				if read(1) == 1 then
+					want.bought = info.maxRanks
+					if read(1) == 1 then
+						want.bought = read(6)
+						if want.bought >= info.maxRanks then return end
+					end
+					if read(1) == 1 then
+						want.choice = info.entryIDs[read(2) + 1]
+						if not want.choice then return end
+					end
+				end
+			end
+			list[#list + 1] = want
+		end
+		return list
+	end
+
+	-- Whether these are the talents you have on now.
+	local function InUse(list, config)
+		for _, want in ipairs(list) do
+			local info = want.info
+			-- Points in the hero talents you do not use have no say.
+			if info and info.ID ~= 0 and (want.taken or not info.subTreeID or info.subTreeActive) then
+				if info.ranksPurchased ~= want.bought then return false end
+				if want.choice and (not info.activeEntry or info.activeEntry.entryID ~= want.choice) then return false end
+			end
+		end
+		return not C_Traits.ConfigHasStagedChanges(config)
+	end
+
+	-- The build in the form the game's import takes.
+	local function Entries(list, config)
+		local entries = {}
+		for _, want in ipairs(list) do
+			local info = want.info
+			if want.taken and info.type == Enum.TraitNodeType.Tiered then
+				-- One node made of several entries, filled in order.
+				local left = want.bought
+				for i, entry in ipairs(info.entryIDs) do
+					local details = C_Traits.GetEntryInfo(config, entry)
+					local ranks = math.min(left, details and details.maxRanks or 0)
+					local granted = want.bought == 0 and i == 1 and 1 or 0
+					if ranks + granted > 0 then
+						entries[#entries + 1] = { nodeID = want.node, ranksGranted = granted, ranksPurchased = ranks, selectionEntryID = entry }
+					end
+					left = left - ranks
+				end
+			elseif want.taken then
+				entries[#entries + 1] = {
+					nodeID = want.node,
+					ranksGranted = want.bought == 0 and 1 or 0,
+					ranksPurchased = want.bought,
+					selectionEntryID = want.choice or (info.activeEntry and info.activeEntry.entryID) or info.entryIDs[1],
+				}
+			end
+		end
+		return entries
+	end
+
+	local function Now(spec)
+		local config = C_ClassTalents.GetActiveConfigID()
+		local list = config and Wanted(spec, config)
+		return config, list, list ~= nil and InUse(list, config)
+	end
+
+	-- What the window shows: text, color, and the button: 'apply', 'off' or nil for none.
+	function TalentState(spec)
+		if running then return 'Changing talents, do not move', C.soft, 'off' end
+		if spec ~= CurrentSpec() then return 'Only while you play this specialization', C.soft, 'off' end
+		local config, list, inUse = Now(spec)
+		if inUse then return 'You have these talents', C.green end
+		if UnitLevel('player') < LEVEL then return 'From level ' .. LEVEL, C.soft, 'off' end
+		if InCombatLockdown() then return 'After combat', C.soft, 'off' end
+		if not config then return 'Your talents are not loaded yet', C.soft, 'off' end
+		if not list then return OLD, C.soft, 'off' end
+		if failed and failed.spec == spec then return failed.text, C.red, 'apply' end
+		return 'You have other talents now', C.soft, 'apply'
+	end
+
+	local function Stop(text)
+		failed = text and { spec = running.spec, text = text } or nil
+		running = nil
+		watch:UnregisterEvent('TRAIT_CONFIG_CREATED')
+		watch:UnregisterEvent('CONFIG_COMMIT_FAILED')
+		if not open then watch:UnregisterEvent('TRAIT_CONFIG_UPDATED') end
+		Refresh()
+	end
+
+	-- The game says the change is through: look at the result.
+	local function Finish()
+		local _, _, inUse = Now(running.spec)
+		if inUse then
+			C_ClassTalents.UpdateLastSelectedSavedConfigID(running.spec, running.id)
+			if C_ClassTalents.GetStarterBuildActive() then C_ClassTalents.SetStarterBuildActive(false) end
+			return Stop()
+		end
+		if running.old then
+			-- Not this build (any more): the loadout stays as it is, the next click makes a new one.
+			SeqARKCharDB.talentsLeft = SeqARKCharDB.talentsLeft or {}
+			SeqARKCharDB.talentsLeft[running.id] = true
+			return Stop('The saved loadout differs, apply again for a new one')
+		end
+		Stop('Not every talent could be set')
+	end
+
+	local function Load(id)
+		running.id, running.loading = id, true
+		local result, reason = C_ClassTalents.LoadConfig(id, true)
+		if result == Enum.LoadConfigResult.NoChangesNecessary then
+			Finish()
+		elseif result == Enum.LoadConfigResult.Error then
+			Stop(reason and reason ~= '' and reason or 'The game did not load the talents')
+		elseif result == Enum.LoadConfigResult.Ready and not C_ClassTalents.CommitConfig(id) then
+			Stop('The game did not start the change')
+		end
+	end
+
+	watch:SetScript('OnEvent', function(_, event, arg)
+		if not running then return Refresh() end
+		if event == 'TRAIT_CONFIG_CREATED' then
+			if not running.id and arg.type == Enum.TraitConfigType.Combat and arg.name == running.name then
+				running.id = arg.ID
+				-- Its talents can arrive a moment later, with an update of its own.
+				if C_ClassTalents.IsConfigPopulated(arg.ID) then Load(arg.ID) end
+			end
+		elseif event == 'TRAIT_CONFIG_UPDATED' then
+			if running.id and not running.loading then
+				if arg == running.id then Load(arg) end
+			elseif running.loading and arg == C_ClassTalents.GetActiveConfigID() then
+				-- The talents themselves are read a moment after the event.
+				local this = running
+				C_Timer.After(0.3, function() if running == this then Finish() end end)
+			end
+		elseif event == 'CONFIG_COMMIT_FAILED' and running.loading then
+			Stop('The change was interrupted')
+		end
+	end)
+
+	-- The window needs to know when your talents change, only while it is open.
+	function WatchTalents(shown)
+		open = shown
+		if open then
+			failed = nil
+			watch:RegisterEvent('TRAIT_CONFIG_UPDATED')
+		elseif not running then
+			watch:UnregisterEvent('TRAIT_CONFIG_UPDATED')
+		end
+	end
+
+	function ApplyTalents(spec)
+		local _, _, button = TalentState(spec)
+		if button ~= 'apply' then return Refresh() end
+		failed = nil
+		running = { spec = spec }
+		local can, reason = C_ClassTalents.CanEditTalents()
+		if not can then return Stop(reason and reason ~= '' and reason or 'Talents cannot be changed here') end
+		-- The game's own talent window would load the new loadout a second time.
+		local window = PlayerSpellsFrame
+		if window and window:IsShown() then return Stop('Close the talent window first') end
+		watch:RegisterEvent('TRAIT_CONFIG_CREATED')
+		watch:RegisterEvent('TRAIT_CONFIG_UPDATED')
+		watch:RegisterEvent('CONFIG_COMMIT_FAILED')
+		local this = running
+		C_Timer.After(20, function()
+			if running == this then Stop('The game did not finish the change') end
+		end)
+		-- The loadout made earlier, unless you changed it.
+		local names, left = {}, SeqARKCharDB.talentsLeft or {}
+		for _, id in ipairs(C_ClassTalents.GetConfigIDsBySpecID(spec)) do
+			local saved = C_Traits.GetConfigInfo(id)
+			if saved then
+				names[saved.name] = true
+				if not left[id] and saved.name:find(LOADOUT, 1, true) == 1 then running.old = id end
+			end
+		end
+		if running.old then
+			Load(running.old)
+		elseif not C_ClassTalents.CanCreateNewConfig() then
+			Stop('Your loadout list is full, delete one first')
+		else
+			local name, n = LOADOUT, 1
+			while names[name] do
+				n = n + 1
+				name = LOADOUT .. ' ' .. n
+			end
+			running.name = name
+			local config, list = Now(spec)
+			local ok, why = C_ClassTalents.ImportLoadout(config, Entries(list, config), name, TALENTS[spec][2])
+			if not ok then return Stop(why and why ~= '' and why or 'The game did not take the talents') end
+		end
+		Refresh()
+	end
+end
+
 -- The main window: Class / Spec on the left, the chosen spec's sequences on the right.
 local main, capture
 local rows, tree = {}, {}
@@ -1807,6 +2077,7 @@ local notice -- a one-off message in place of the hint line
 local SIDE = 240 -- width of the Class / Spec list
 local LEFT = SIDE + 16 -- left edge of the sequence list
 local ROW_H, ROW_GAP, FIRST_ROW = 58, 3, -100
+local TALENT_H = 50 -- the recommended talents above the list
 local COL_STEPS, COL_SOURCE, COL_KEY = 365, 420, 575
 local SECTION_H = 26 -- the YOURS / BUILT IN line above each group
 local IGNORED = {
@@ -2070,6 +2341,23 @@ local function Builtins(spec)
 	return builtinBySpec[spec] or {}
 end
 
+-- The recommended talents of a spec. Returns how much lower the list starts.
+local function DrawTalents(spec)
+	local build = spec and TALENTS[spec]
+	local row = main.talents
+	row:SetShown(build ~= nil)
+	if not build then return 0 end
+	local text, color, button = TalentState(spec)
+	row.name:SetText('Recommended talents: ' .. build[1] .. ', Mythic+')
+	row.state:SetText(text)
+	row.state:SetTextColor(color[1], color[2], color[3])
+	row.apply:SetShown(button == 'apply')
+	row.off:SetShown(button == 'off')
+	local bar = button == 'apply' and C.gold or C.outer
+	row.bar:SetColorTexture(bar[1], bar[2], bar[3])
+	return TALENT_H + 10
+end
+
 function Refresh()
 	if not main or not main:IsShown() then return end
 	local all = All()
@@ -2109,7 +2397,10 @@ function Refresh()
 	table.sort(imported, Sort)
 	table.sort(builtin, Sort)
 
-	local y, n, nsec = FIRST_ROW, 0, 0
+	local down = DrawTalents(spec)
+	main.cols:SetPoint('TOPLEFT', LEFT, -72 - down)
+	main.cols:SetPoint('TOPRIGHT', -15, -72 - down)
+	local y, n, nsec = FIRST_ROW - down, 0, 0
 	local function Draw(entry)
 		n = n + 1
 		local row = rows[n] or NewRow(n)
@@ -2581,8 +2872,8 @@ do
 end
 
 local function Header(label, x)
-	local fs = Text(main, 12, C.soft)
-	fs:SetPoint('TOPLEFT', LEFT + x, -74)
+	local fs = Text(main.cols, 12, C.soft)
+	fs:SetPoint('TOPLEFT', x, -2)
 	fs:SetText(label)
 	return fs
 end
@@ -2613,17 +2904,54 @@ local function OpenMain()
 		local saved = Text(main, 13, C.soft)
 		saved:SetPoint('TOPRIGHT', -15, -47)
 		saved:SetText('Keys are saved per character and specialization')
+		-- The recommended talents, with a button that puts them on.
+		local talents = CreateFrame('Frame', nil, main)
+		talents:SetPoint('TOPLEFT', LEFT, -70)
+		talents:SetPoint('TOPRIGHT', -15, -70)
+		talents:SetHeight(TALENT_H)
+		Fill(talents, C.button)
+		Edge(talents, C.black)
+		talents.bar = talents:CreateTexture(nil, 'ARTWORK')
+		talents.bar:SetPoint('TOPLEFT')
+		talents.bar:SetPoint('BOTTOMLEFT')
+		talents.bar:SetWidth(3)
+		talents.name = Text(talents, 15, C.text)
+		talents.name:SetPoint('TOPLEFT', 14, -8)
+		local why = Text(talents, 12, C.soft)
+		why:SetPoint('TOPLEFT', 14, -28)
+		why:SetText('The built-in sequences were measured with these talents')
+		talents.apply = Btn(talents, 'Apply', 104, 26, 'gold')
+		talents.apply:SetPoint('RIGHT', -10, 0)
+		talents.apply:SetScript('OnClick', function()
+			StopCapture()
+			notice = nil
+			ApplyTalents(selected)
+		end)
+		talents.off = Btn(talents, 'Apply', 104, 26)
+		talents.off:SetPoint('RIGHT', -10, 0)
+		talents.off:GetFontString():SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+		talents.off:EnableMouse(false)
+		talents.state = Text(talents, 13, C.soft)
+		talents.state:SetPoint('RIGHT', -130, 0)
+		talents.state:SetPoint('LEFT', 430, 0)
+		talents.state:SetJustifyH('RIGHT')
+		-- The game's own reasons can be long.
+		talents.state:SetWordWrap(true)
+		talents.state:SetMaxLines(2)
+		main.talents = talents
+		main.cols = CreateFrame('Frame', nil, main)
+		main.cols:SetHeight(21)
 		Header('SEQUENCE', 10)
 		Header('STEPS', COL_STEPS)
 		Header('SOURCE', COL_SOURCE)
 		Header('KEY', COL_KEY)
-		local line = main:CreateTexture(nil, 'BORDER')
-		line:SetPoint('TOPLEFT', LEFT, -92)
-		line:SetPoint('TOPRIGHT', -15, -92)
+		local line = main.cols:CreateTexture(nil, 'BORDER')
+		line:SetPoint('BOTTOMLEFT')
+		line:SetPoint('BOTTOMRIGHT')
 		line:SetHeight(1)
 		line:SetColorTexture(0, 0, 0)
 		main.empty = Text(main, 13, C.soft)
-		main.empty:SetPoint('TOPLEFT', LEFT + 10, -108)
+		main.empty:SetPoint('TOPLEFT', main.cols, 'BOTTOMLEFT', 10, -15)
 		main.empty:SetText('No sequence for this specialization yet. Make a new one or import one.')
 		main.hint = Text(main, 13, C.soft)
 		main.hint:SetPoint('BOTTOMLEFT', LEFT, 19)
@@ -2657,7 +2985,9 @@ local function OpenMain()
 			end
 			Refresh()
 		end)
+		main:SetScript('OnShow', function() WatchTalents(true) end)
 		main:SetScript('OnHide', function()
+			WatchTalents(false)
 			StopCapture()
 			notice = nil
 		end)
@@ -2671,14 +3001,14 @@ local function ToggleMain()
 	if main and main:IsShown() then main:Hide() else OpenMain() end
 end
 
--- Entering combat ends a key capture: the bindings cannot change until it is over.
+-- Entering combat ends a key capture: the bindings cannot change until it is over. The talents
+-- cannot either, so the window is drawn again at both ends.
 local combat = CreateFrame('Frame')
 combat:RegisterEvent('PLAYER_REGEN_DISABLED')
+combat:RegisterEvent('PLAYER_REGEN_ENABLED')
 combat:SetScript('OnEvent', function()
-	if capturing then
-		StopCapture()
-		Refresh()
-	end
+	if capturing then StopCapture() end
+	Refresh()
 end)
 
 -- The minimap button, through LibDBIcon when another addon has loaded it (SlimARK-UI puts

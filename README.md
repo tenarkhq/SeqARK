@@ -25,6 +25,7 @@ Download the zip from the [Releases](https://github.com/tenarkhq/seqark/releases
 - **Cast on key down:** with the game's "cast on key down" setting on, the step goes out when you press the key; with it off, when you release it
 - **Built-in sequences** for 25 damage specializations of 12 classes: Death Knight, Demon Hunter, Druid, Hunter, Mage, Monk, Paladin, Priest, Rogue, Shaman, Warlock and Warrior
 - **Editor:** make a sequence with the mouse from your own spells, or edit a copy of a built-in one
+- **Recommended talents:** the window shows the talents the built-in sequences were measured with, and one click on Apply puts them on, as a loadout of their own
 - **Follows your talents:** a step whose spell you do not have is left out, so it does not waste a key press
 - **Your own sequences:** import them as text, export any sequence to share it, delete the ones you no longer need. An imported sequence with the name of a built-in one is used in its place, and the built-in one gets its key back when you delete the import
 - **Icon button:** makes a macro that shows the sequence's spell, to put on the action bar slot of the same key
@@ -53,7 +54,7 @@ Download the zip from the [Releases](https://github.com/tenarkhq/seqark/releases
 - **Shaman, Elemental (Farseer):** ST for one target, AE for 2+ targets with Earthquake at the mouse cursor
 - **Warrior, Arms and Fury (Slayer)**
 - **Hunter, Beast Mastery (Pack Leader), Marksmanship (Sentinel) and Survival (Sentinel):** Marksmanship's Volley goes to the mouse cursor
-- **Rogue, Assassination (Deathstalker), Outlaw (Trickster) and Subtlety (Trickster)**
+- **Rogue, Assassination (Fatebound), Outlaw (Trickster) and Subtlety (Trickster)**
 - **Priest, Shadow (Archon)**
 - **Mage, Arcane (Sunfury), Fire (Sunfury) and Frost (Frostfire):** Fire's Flamestrike and Meteor go to the mouse cursor
 - **Warlock, Affliction (Soul Harvester), Demonology (Diabolist) and Destruction (Diabolist):** Destruction's Cataclysm and Summon Infernal go to the mouse cursor

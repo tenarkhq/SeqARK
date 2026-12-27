@@ -2,7 +2,7 @@
 ## Title: SeqARK
 ## Notes: One-button sequences: each key press casts the next step.
 ## Author: Roland
-## Version: 1.0.0
+## Version: 1.1.0
 ## IconTexture: Interface\AddOns\SeqARK\Icon
 ## AddonCompartmentFunc: SeqARK_OnAddonCompartmentClick
 ## SavedVariables: SeqARKDB

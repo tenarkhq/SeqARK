@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Recommended talents: above the sequences the window shows the talents the built-in ones were measured with, for all 25 damage specializations, and the Apply button puts them on with one click. They are saved in the game's talent list as "SeqARK Mythic+", your own loadouts stay as they are. When the talents cannot be changed, the line says why
+- The Assassination sequences are labelled Fatebound: they were measured with that build, 1.0.0 called it Deathstalker by mistake. The steps are the same
+
 ## 1.0.0
 
 - Built-in sequences for 18 more damage specializations, ST for 1-2 targets and AE for more, each order measured in SimC (12.1.7) on the talent builds the top Mythic+ players use:
