@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.0
+
+- Built-in sequences for 18 more damage specializations, ST for 1-2 targets and AE for more, each order measured in SimC (12.1.7) on the talent builds the top Mythic+ players use:
+  - Warrior: Arms and Fury (Slayer)
+  - Hunter: Beast Mastery (Pack Leader), Marksmanship and Survival (Sentinel)
+  - Rogue: Assassination (Deathstalker), Outlaw and Subtlety (Trickster)
+  - Priest: Shadow (Archon)
+  - Mage: Arcane and Fire (Sunfury), Frost (Frostfire)
+  - Warlock: Affliction (Soul Harvester), Demonology and Destruction (Diabolist)
+  - Monk: Windwalker (Conduit of the Celestials)
+  - Druid: Balance (Elune's Chosen) and Feral (Druid of the Claw)
+- Volley, Flamestrike, Meteor, Cataclysm and Summon Infernal go to your mouse cursor. Sequences with channelled spells wait while you channel, so a key press does not cut the channel short
+- Editor: the Edit button on a sequence and the New sequence button open a window where you put a sequence together with the mouse. Click your spells and trinkets to add steps, drag the steps into order, and choose for each one whether it goes on your target, on yourself or at the mouse, or in combat only. A built-in sequence is edited as a copy, the original stays
+- A step whose spell you do not have with your talents is left out, so it no longer wastes a key press. The window shows how many steps run, for example 13 / 15, and a change of talents is followed at once (after the fight in combat)
+- Your own sequences are listed under YOURS, whether you made or imported them
+
 ## 0.8.1
 
 - Pet battles: SeqARK lets go of its keys while a pet battle runs, so the keys use your battle pet's abilities. They come back when the battle ends

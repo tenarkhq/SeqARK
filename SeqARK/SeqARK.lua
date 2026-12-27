@@ -356,6 +356,817 @@ step /cast [nomod] {207230}
 step /use [combat] 14
 step /cast [nomod] {207230}
 ]],
+	-- The other damage specs, measured the same way in SimulationCraft on Mythic+ builds.
+	ARMS_ST = [[
+SeqARK 1
+name ST
+title Arms (Slayer) Mythic+ single target (1-2 targets)
+spec 71
+icon {12294}
+before /targetenemy [noharm][dead]
+before /startattack
+step /cast [nomod] {845}
+step /cast [nomod] {163201}
+step /cast [nomod] {260708}
+step /cast [nomod] {12294}
+step /cast [nomod] {167105}
+step /cast [nomod] {227847}
+step /cast [nomod] {1464}
+step /cast [combat] {107574}
+step /cast [nomod] {12294}
+step /use [combat] 13
+step /cast [nomod] {7384}
+step /cast [nomod] {163201}
+]],
+	ARMS_AE = [[
+SeqARK 1
+name AE
+title Arms (Slayer) Mythic+ AoE (3+ targets)
+spec 71
+icon {845}
+before /targetenemy [noharm][dead]
+before /startattack
+step /cast [nomod] {260708}
+step /cast [nomod] {163201}
+step /cast [nomod] {7384}
+step /cast [combat] {107574}
+step /cast [nomod] {12294}
+step /cast [nomod] {163201}
+step /cast [nomod] {227847}
+step /cast [nomod] {845}
+step /cast [nomod] {167105}
+step /use [combat] 13
+step /cast [nomod] {845}
+]],
+	FURY_ST = [[
+SeqARK 1
+name ST
+title Fury (Slayer) Mythic+ single target (1-2 targets)
+spec 72
+icon {184367}
+before /targetenemy [noharm][dead]
+before /startattack
+step /use [combat] 13
+step /cast [nomod] {227847}
+step /cast [nomod] {184367}
+step /cast [nomod] {184367}
+step /cast [nomod] {385059}
+step /cast [nomod] {190411}
+step /cast [nomod] {85288}
+step /cast [nomod] {5308}
+step /cast [nomod] {85288}
+step /cast [nomod] {5308}
+step /cast [nomod] {227847}
+step /cast [combat] {1719}
+step /cast [nomod] {85288}
+step /cast [nomod] {85288}
+step /cast [nomod] {184367}
+]],
+	FURY_AE = [[
+SeqARK 1
+name AE
+title Fury (Slayer) Mythic+ AoE (3+ targets)
+spec 72
+icon {190411}
+before /targetenemy [noharm][dead]
+before /startattack
+step /cast [nomod] {5308}
+step /cast [nomod] {184367}
+step /cast [combat] {1719}
+step /cast [nomod] {227847}
+step /cast [nomod] {184367}
+step /cast [nomod] {5308}
+step /cast [nomod] {184367}
+step /cast [combat] {1719}
+step /cast [nomod] {85288}
+step /cast [nomod] {227847}
+step /cast [nomod] {85288}
+step /cast [nomod] {385059}
+step /cast [nomod] {190411}
+step /use [combat] 13
+step /cast [nomod] {190411}
+]],
+	BM_ST = [[
+SeqARK 1
+name ST
+title Beast Mastery (Pack Leader) Mythic+ single target (1-2 targets)
+spec 253
+icon {34026}
+before /targetenemy [noharm][dead]
+before /startattack
+step /cast [nomod] {19574}
+step /cast [nomod] {217200}
+step /cast [nomod] {193455}
+step /cast [nomod] {217200}
+step /cast [nomod] {193455}
+step /cast [nomod] {19574}
+step /cast [nomod] {34026}
+step /cast [nomod] {19574}
+step /use [combat] 14
+step /cast [nomod] {34026}
+step /cast [nomod] {1264359}
+step /cast [nomod] {217200}
+]],
+	BM_AE = [[
+SeqARK 1
+name AE
+title Beast Mastery (Pack Leader) Mythic+ AoE (3+ targets)
+spec 253
+icon {1264359}
+before /targetenemy [noharm][dead]
+before /startattack
+step /cast [nomod] {19574}
+step /cast [nomod] {1264359}
+step /cast [nomod] {217200}
+step /cast [nomod] {193455}
+step /cast [nomod] {1264359}
+step /use [combat] 14
+step /cast [nomod] {34026}
+step /cast [nomod] {19574}
+step /cast [nomod] {34026}
+step /cast [nomod] {217200}
+step /cast [nomod] {1264359}
+]],
+	MM_ST = [[
+SeqARK 1
+name ST
+title Marksmanship (Sentinel) Mythic+ single target (1-2 targets), Volley at the mouse
+spec 254
+icon {19434}
+before /targetenemy [noharm][dead]
+before /startattack
+before /stopmacro [channeling]
+step /cast [nomod] {212431}
+step /use [combat] 13
+step /use [combat] 14
+step /cast [nomod] {212431}
+step /cast [nomod] {257044}
+step /cast [@cursor,nomod] {260243}
+step /cast [nomod] {19434}
+step /cast [nomod] {257044}
+step /cast [nomod] {212431}
+step /cast [nomod] {19434}
+step /cast [combat] {288613}
+step /cast [combat] {288613}
+step /cast [nomod] {212431}
+step /use [combat] 13
+step /cast [nomod] {185358}
+]],
+	MM_AE = [[
+SeqARK 1
+name AE
+title Marksmanship (Sentinel) Mythic+ AoE (3+ targets), Volley at the mouse
+spec 254
+icon {257620}
+before /targetenemy [noharm][dead]
+before /startattack
+before /stopmacro [channeling]
+step /cast [nomod] {257620}
+step /cast [nomod] {212431}
+step /cast [nomod] {257044}
+step /use [combat] 13
+step /cast [nomod] {212431}
+step /cast [nomod] {19434}
+step /cast [nomod] {257044}
+step /cast [nomod] {212431}
+step /use [combat] 14
+step /cast [@cursor,nomod] {260243}
+step /cast [combat] {288613}
+step /cast [nomod] {257620}
+step /cast [nomod] {212431}
+]],
+	SV_ST = [[
+SeqARK 1
+name ST
+title Survival (Sentinel) Mythic+ single target (1-2 targets)
+spec 255
+icon {186270}
+before /targetenemy [noharm][dead]
+before /startattack
+before /stopmacro [channeling]
+step /cast [nomod] {186270}
+step /cast [nomod] {1250646}
+step /cast [nomod] {259495}
+step /cast [nomod] {259489}
+step /cast [nomod] {1250646}
+step /cast [nomod] {1261193}
+step /cast [nomod] {259489}
+step /cast [nomod] {259495}
+step /cast [nomod] {259495}
+step /cast [nomod] {186270}
+step /use [combat] 13
+step /cast [nomod] {186270}
+]],
+	SV_AE = [[
+SeqARK 1
+name AE
+title Survival (Sentinel) Mythic+ AoE (3+ targets)
+spec 255
+icon {259495}
+before /targetenemy [noharm][dead]
+before /startattack
+before /stopmacro [channeling]
+step /use [combat] 13
+step /cast [nomod] {259489}
+step /cast [nomod] {1261193}
+step /cast [nomod] {186270}
+step /cast [nomod] {259495}
+step /cast [nomod] {259495}
+step /cast [nomod] {186270}
+step /cast [nomod] {259495}
+step /cast [nomod] {1261193}
+step /cast [nomod] {186270}
+step /cast [nomod] {1250646}
+step /cast [nomod] {1261193}
+step /cast [nomod] {259489}
+]],
+	ASSA_ST = [[
+SeqARK 1
+name ST
+title Assassination (Deathstalker) Mythic+ single target (1-2 targets)
+spec 259
+icon {32645}
+before /targetenemy [noharm][dead]
+before /startattack
+step /cast [nomod] {32645}
+step /use [combat] 13
+step /cast [nomod] {385627}
+step /use [combat] 14
+step /cast [nomod] {1943}
+step /cast [nomod] {1329}
+step /cast [nomod] {1329}
+step /cast [nomod] {1329}
+step /use [combat] 14
+step /cast [nomod] {360194}
+step /cast [nomod] {1247227}
+step /use [combat] 13
+step /cast [nomod] {703}
+step /cast [nomod] {703}
+step /cast [nomod] {32645}
+]],
+	ASSA_AE = [[
+SeqARK 1
+name AE
+title Assassination (Deathstalker) Mythic+ AoE (3+ targets)
+spec 259
+icon {51723}
+before /targetenemy [noharm][dead]
+before /startattack
+step /cast [nomod] {1247227}
+step /use [combat] 14
+step /use [combat] 13
+step /cast [nomod] {32645}
+step /cast [nomod] {1943}
+step /cast [nomod] {360194}
+step /cast [nomod] {703}
+step /cast [nomod] {703}
+step /use [combat] 13
+step /cast [nomod] {51723}
+step /use [combat] 13
+step /cast [nomod] {51723}
+step /cast [nomod] {32645}
+step /cast [nomod] {703}
+step /cast [nomod] {385627}
+step /use [combat] 14
+]],
+	OUTLAW_ST = [[
+SeqARK 1
+name ST
+title Outlaw (Trickster) Mythic+ single target (1-2 targets)
+spec 260
+icon {193315}
+before /targetenemy [noharm][dead]
+before /startattack
+step /cast [nomod] {1214909}
+step /cast [nomod] {193315}
+step /cast [nomod] {1277933}
+step /cast [nomod] {193315}
+step /cast [combat] {13750}
+step /cast [nomod] {13877}
+step /cast [nomod] {51690}
+step /cast [nomod] {193315}
+step /cast [nomod] {185763}
+step /cast [nomod] {315341}
+step /cast [nomod] {13877}
+step /cast [nomod] {315341}
+step /use [combat] 13
+step /cast [nomod] {2098}
+step /cast [nomod] {271877}
+]],
+	OUTLAW_AE = [[
+SeqARK 1
+name AE
+title Outlaw (Trickster) Mythic+ AoE (3+ targets)
+spec 260
+icon {13877}
+before /targetenemy [noharm][dead]
+before /startattack
+step /cast [nomod] {13877}
+step /cast [nomod] {13877}
+step /use [combat] 13
+step /cast [nomod] {271877}
+step /cast [nomod] {193315}
+step /cast [nomod] {51690}
+step /cast [nomod] {271877}
+step /cast [nomod] {315341}
+step /cast [nomod] {2098}
+step /cast [nomod] {315341}
+step /cast [combat] {381989}
+step /cast [nomod] {1277933}
+step /cast [nomod] {185763}
+step /cast [combat] {13750}
+step /cast [nomod] {1214909}
+]],
+	SUB_ST = [[
+SeqARK 1
+name ST
+title Subtlety (Trickster) Mythic+ single target (1-2 targets)
+spec 261
+icon {196819}
+before /targetenemy [noharm][dead]
+before /startattack
+step /cast [nomod] {196819}
+step /cast [nomod] {280719}
+step /use [combat] 13
+step /cast [nomod] {280719}
+step /cast [nomod] {196819}
+step /cast [nomod] {280719}
+step /cast [combat] {185313}
+step /use [combat] 14
+step /cast [nomod] {53}
+step /use [combat] 13
+step /cast [nomod] {53}
+step /use [combat] 13
+step /cast [nomod] {426591}
+step /cast [nomod] {53}
+step /use [combat] 14
+step /cast [combat] {121471}
+]],
+	SUB_AE = [[
+SeqARK 1
+name AE
+title Subtlety (Trickster) Mythic+ AoE (3+ targets)
+spec 261
+icon {197835}
+before /targetenemy [noharm][dead]
+before /startattack
+step /cast [nomod] {319175}
+step /cast [nomod] {426591}
+step /cast [nomod] {197835}
+step /use [combat] 13
+step /cast [nomod] {197835}
+step /cast [nomod] {197835}
+step /cast [nomod] {196819}
+step /cast [combat] {121471}
+step /cast [nomod] {319175}
+step /cast [nomod] {280719}
+step /cast [combat] {185313}
+step /cast [combat] {185313}
+]],
+	SHADOW_ST = [[
+SeqARK 1
+name ST
+title Shadow (Archon) Mythic+ single target (1-2 targets)
+spec 258
+icon {335467}
+before /targetenemy [noharm][dead]
+before /stopmacro [channeling]
+step /use [combat] 13
+step /cast [combat] {10060}
+step /cast [nomod] {1227280}
+step /cast [nomod] {228260}
+step /cast [nomod] {15407}
+step /cast [nomod] {228260}
+step /cast [nomod] {8092}
+step /cast [combat] {10060}
+step /cast [nomod] {228260}
+step /cast [nomod] {8092}
+step /cast [nomod] {120644}
+step /use [combat] 14
+step /cast [nomod] {335467}
+]],
+	SHADOW_AE = [[
+SeqARK 1
+name AE
+title Shadow (Archon) Mythic+ AoE (3+ targets)
+spec 258
+icon {1227280}
+before /targetenemy [noharm][dead]
+before /stopmacro [channeling]
+step /cast [nomod] {120644}
+step /cast [nomod] {335467}
+step /cast [nomod] {1227280}
+step /use [combat] 14
+step /cast [nomod] {228260}
+step /cast [nomod] {8092}
+step /cast [nomod] {120644}
+step /cast [nomod] {228260}
+step /cast [nomod] {15407}
+step /cast [nomod] {335467}
+step /cast [combat] {10060}
+]],
+	ARCANE_ST = [[
+SeqARK 1
+name ST
+title Arcane (Sunfury) Mythic+ single target (1-2 targets)
+spec 62
+icon {30451}
+before /targetenemy [noharm][dead]
+before /stopmacro [channeling]
+step /cast [nomod] {365350}
+step /cast [nomod] {44425}
+step /cast [nomod] {5143}
+step /cast [combat] {321507}
+step /cast [nomod] {5143}
+step /cast [nomod] {5143}
+step /cast [nomod] {5143}
+step /cast [nomod] {30451}
+step /cast [nomod] {30451}
+step /cast [nomod] {30451}
+step /use [combat] 13
+step /cast [nomod] {30451}
+step /use [combat] 13
+step /cast [nomod] {44425}
+step /cast [nomod] {365350}
+]],
+	ARCANE_AE = [[
+SeqARK 1
+name AE
+title Arcane (Sunfury) Mythic+ AoE (3+ targets)
+spec 62
+icon {44425}
+before /targetenemy [noharm][dead]
+before /stopmacro [channeling]
+step /cast [nomod] {5143}
+step /cast [nomod] {365350}
+step /cast [combat] {321507}
+step /cast [nomod] {5143}
+step /cast [nomod] {153626}
+step /cast [nomod] {365350}
+step /cast [nomod] {30451}
+step /use [combat] 13
+step /cast [nomod] {30451}
+step /use [combat] 14
+step /cast [nomod] {365350}
+step /use [combat] 13
+step /cast [nomod] {44425}
+step /cast [combat] {321507}
+step /use [combat] 14
+step /cast [nomod] {44425}
+]],
+	FIRE_ST = [[
+SeqARK 1
+name ST
+title Fire (Sunfury) Mythic+ single target (1-2 targets), Meteor at the mouse
+spec 63
+icon {11366}
+before /targetenemy [noharm][dead]
+step /cast [combat] {108853}
+step /cast [nomod] {11366}
+step /cast [@cursor,nomod] {153561}
+step /cast [combat] {108853}
+step /use [combat] 13
+step /cast [@cursor,nomod] {153561}
+step /cast [nomod] {11366}
+step /cast [combat] {108853}
+step /cast [combat] {190319}
+step /cast [nomod] {2948}
+step /cast [nomod] {11366}
+step /cast [nomod] {11366}
+step /cast [@cursor,nomod] {153561}
+]],
+	FIRE_AE = [[
+SeqARK 1
+name AE
+title Fire (Sunfury) Mythic+ AoE (3+ targets), Flamestrike and Meteor at the mouse
+spec 63
+icon {2120}
+before /targetenemy [noharm][dead]
+step /cast [combat] {108853}
+step /cast [combat] {190319}
+step /cast [@cursor,nomod] {2120}
+step /cast [combat] {108853}
+step /use [combat] 13
+step /cast [@cursor,nomod] {2120}
+step /cast [@cursor,nomod] {2120}
+step /cast [@cursor,nomod] {153561}
+step /cast [combat] {108853}
+step /cast [@cursor,nomod] {2120}
+step /cast [@cursor,nomod] {153561}
+]],
+	FMAGE_ST = [[
+SeqARK 1
+name ST
+title Frost (Frostfire) Mythic+ single target (1-2 targets)
+spec 64
+icon {116}
+before /targetenemy [noharm][dead]
+before /stopmacro [channeling]
+step /cast [nomod] {205021}
+step /cast [nomod] {116}
+step /cast [nomod] {44614}
+step /use [combat] 14
+step /cast [nomod] {116}
+step /cast [nomod] {44614}
+step /cast [nomod] {84714}
+step /cast [nomod] {30455}
+step /cast [nomod] {205021}
+step /cast [nomod] {30455}
+step /cast [nomod] {205021}
+step /cast [nomod] {116}
+step /cast [nomod] {44614}
+]],
+	FMAGE_AE = [[
+SeqARK 1
+name AE
+title Frost (Frostfire) Mythic+ AoE (3+ targets)
+spec 64
+icon {84714}
+before /targetenemy [noharm][dead]
+before /stopmacro [channeling]
+step /cast [nomod] {44614}
+step /cast [nomod] {116}
+step /cast [nomod] {44614}
+step /cast [nomod] {44614}
+step /cast [nomod] {30455}
+step /cast [nomod] {30455}
+step /cast [nomod] {30455}
+step /cast [nomod] {205021}
+step /cast [nomod] {84714}
+step /cast [nomod] {44614}
+step /use [combat] 13
+step /cast [nomod] {116}
+step /cast [nomod] {116}
+]],
+	AFFLI_ST = [[
+SeqARK 1
+name ST
+title Affliction (Soul Harvester) Mythic+ single target (1-2 targets)
+spec 265
+icon {48181}
+before /targetenemy [noharm][dead]
+before /stopmacro [channeling]
+step /cast [nomod] {205180}
+step /use [combat] 14
+step /cast [nomod] {27243}
+step /cast [nomod] {1257052}
+step /cast [nomod] {48181}
+step /cast [nomod] {27243}
+step /cast [nomod] {686}
+step /cast [nomod] {48181}
+step /cast [nomod] {1257052}
+step /cast [nomod] {48181}
+step /cast [nomod] {48181}
+step /use [combat] 13
+step /cast [nomod] {27243}
+step /cast [nomod] {48181}
+step /cast [nomod] {980}
+step /use [combat] 13
+]],
+	AFFLI_AE = [[
+SeqARK 1
+name AE
+title Affliction (Soul Harvester) Mythic+ AoE (3+ targets)
+spec 265
+icon {27243}
+before /targetenemy [noharm][dead]
+before /stopmacro [channeling]
+step /cast [nomod] {27243}
+step /use [combat] 14
+step /cast [nomod] {27243}
+step /cast [nomod] {48181}
+step /cast [nomod] {1257052}
+step /cast [nomod] {686}
+step /cast [nomod] {27243}
+step /cast [nomod] {1257052}
+step /cast [nomod] {48181}
+step /use [combat] 13
+step /cast [nomod] {205180}
+step /cast [nomod] {27243}
+step /cast [nomod] {980}
+step /cast [nomod] {48181}
+step /use [combat] 14
+step /cast [nomod] {980}
+]],
+	DEMO_ST = [[
+SeqARK 1
+name ST
+title Demonology (Diabolist) Mythic+ single target (1-2 targets)
+spec 266
+icon {105174}
+before /targetenemy [noharm][dead]
+step /cast [nomod] {265187}
+step /cast [nomod] {686}
+step /cast [nomod] {105174}
+step /cast [nomod] {686}
+step /cast [nomod] {105174}
+step /cast [nomod] {265187}
+step /cast [nomod] {264178}
+step /cast [nomod] {105174}
+step /cast [nomod] {104316}
+step /use [combat] 14
+step /cast [nomod] {265187}
+step /cast [nomod] {196277}
+step /cast [nomod] {105174}
+step /cast [nomod] {1276452}
+]],
+	DEMO_AE = [[
+SeqARK 1
+name AE
+title Demonology (Diabolist) Mythic+ AoE (3+ targets)
+spec 266
+icon {196277}
+before /targetenemy [noharm][dead]
+step /cast [nomod] {104316}
+step /use [combat] 14
+step /cast [nomod] {105174}
+step /cast [nomod] {196277}
+step /cast [nomod] {264178}
+step /cast [nomod] {105174}
+step /cast [nomod] {105174}
+step /cast [nomod] {196277}
+step /cast [nomod] {265187}
+step /cast [nomod] {104316}
+step /cast [nomod] {686}
+step /cast [nomod] {105174}
+]],
+	DESTRO_ST = [[
+SeqARK 1
+name ST
+title Destruction (Diabolist) Mythic+ single target (1-2 targets), Summon Infernal and Cataclysm at the mouse
+spec 267
+icon {116858}
+before /targetenemy [noharm][dead]
+step /cast [nomod] {17962}
+step /use [combat] 14
+step /cast [nomod] {29722}
+step /cast [nomod] {17962}
+step /cast [@cursor,nomod] {1122}
+step /cast [nomod] {17877}
+step /cast [nomod] {116858}
+step /cast [@cursor,nomod] {152108}
+step /cast [nomod] {17877}
+step /cast [nomod] {116858}
+step /cast [nomod] {29722}
+step /cast [nomod] {116858}
+step /cast [nomod] {17877}
+step /cast [nomod] {29722}
+]],
+	DESTRO_AE = [[
+SeqARK 1
+name AE
+title Destruction (Diabolist) Mythic+ AoE (3+ targets), Cataclysm and Summon Infernal at the mouse
+spec 267
+icon {1214467}
+before /targetenemy [noharm][dead]
+step /cast [@cursor,nomod] {152108}
+step /cast [nomod] {17962}
+step /cast [nomod] {1214467}
+step /cast [@cursor,nomod] {152108}
+step /cast [nomod] {116858}
+step /cast [nomod] {1214467}
+step /cast [nomod] {17877}
+step /cast [nomod] {1214467}
+step /cast [@cursor,nomod] {1122}
+step /cast [nomod] {17962}
+step /cast [nomod] {29722}
+step /cast [nomod] {17877}
+step /use [combat] 14
+step /cast [nomod] {29722}
+]],
+	WW_ST = [[
+SeqARK 1
+name ST
+title Windwalker (Conduit of the Celestials) Mythic+ single target (1-2 targets)
+spec 269
+icon {107428}
+before /targetenemy [noharm][dead]
+before /startattack
+before /stopmacro [channeling]
+step /use [combat] 13
+step /cast [nomod] {107428}
+step /cast [nomod] {100784}
+step /cast [nomod] {107428}
+step /cast [nomod] {107428}
+step /cast [nomod] {113656}
+step /cast [nomod] {101546}
+step /cast [nomod] {113656}
+step /cast [nomod] {152175}
+step /cast [nomod] {113656}
+step /cast [nomod] {123904}
+step /cast [nomod] {113656}
+step /cast [combat] {1249625}
+step /cast [nomod] {100780}
+]],
+	WW_AE = [[
+SeqARK 1
+name AE
+title Windwalker (Conduit of the Celestials) Mythic+ AoE (3+ targets)
+spec 269
+icon {101546}
+before /targetenemy [noharm][dead]
+before /startattack
+before /stopmacro [channeling]
+step /cast [nomod] {101546}
+step /cast [nomod] {113656}
+step /cast [combat] {1249625}
+step /cast [nomod] {123904}
+step /cast [nomod] {113656}
+step /cast [nomod] {100780}
+step /cast [nomod] {113656}
+step /cast [nomod] {100780}
+step /cast [nomod] {107428}
+step /cast [nomod] {152175}
+step /cast [nomod] {113656}
+step /use [combat] 13
+]],
+	BALANCE_ST = [[
+SeqARK 1
+name ST
+title Balance (Elune's Chosen) Mythic+ single target (1-2 targets)
+spec 102
+icon {78674}
+before /targetenemy [noharm][dead]
+step /cast [nomod] {93402}
+step /cast [nomod] {194153}
+step /cast [nomod] {191034}
+step /cast [nomod] {78674}
+step /cast [nomod] {1233346}
+step /use [combat] 13
+step /cast [nomod] {194153}
+step /cast [nomod] {202770}
+step /cast [nomod] {202770}
+step /cast [nomod] {194153}
+step /cast [combat] {102560}
+step /cast [nomod] {78674}
+step /cast [nomod] {8921}
+step /cast [nomod] {191034}
+]],
+	BALANCE_AE = [[
+SeqARK 1
+name AE
+title Balance (Elune's Chosen) Mythic+ AoE (3+ targets)
+spec 102
+icon {191034}
+before /targetenemy [noharm][dead]
+step /cast [nomod] {191034}
+step /cast [nomod] {191034}
+step /cast [nomod] {1233346}
+step /cast [nomod] {202770}
+step /cast [nomod] {191034}
+step /cast [nomod] {194153}
+step /cast [nomod] {191034}
+step /cast [nomod] {8921}
+step /cast [nomod] {202770}
+step /cast [nomod] {93402}
+step /cast [nomod] {194153}
+step /use [combat] 13
+step /cast [nomod] {191034}
+step /cast [combat] {102560}
+step /cast [nomod] {194153}
+]],
+	FERAL_ST = [[
+SeqARK 1
+name ST
+title Feral (Druid of the Claw) Mythic+ single target (1-2 targets)
+spec 103
+icon {5221}
+before /targetenemy [noharm][dead]
+before /startattack
+before /stopmacro [channeling]
+step /cast [nomod] {274837}
+step /cast [nomod] {391528}
+step /cast [nomod] {274837}
+step /cast [nomod] {5221}
+step /cast [combat] {5217}
+step /cast [nomod] {22568}
+step /cast [combat] {106951}
+step /cast [nomod] {22568}
+step /use [combat] 13
+step /cast [nomod] {1079}
+step /cast [nomod] {5221}
+]],
+	FERAL_AE = [[
+SeqARK 1
+name AE
+title Feral (Druid of the Claw) Mythic+ AoE (3+ targets)
+spec 103
+icon {106785}
+before /targetenemy [noharm][dead]
+before /startattack
+before /stopmacro [channeling]
+step /cast [nomod] {106785}
+step /cast [nomod] {274837}
+step /cast [nomod] {391528}
+step /cast [combat] {106951}
+step /cast [nomod] {106785}
+step /use [combat] 13
+step /cast [nomod] {391528}
+step /cast [combat] {5217}
+step /cast [nomod] {22568}
+step /cast [nomod] {274837}
+step /cast [nomod] {1079}
+]],
 }
 local ORDER = { 'ST', 'AE', 'STNOCD', 'AENOCD' }
 
@@ -520,6 +1331,48 @@ local pending, retried = false, false
 local Refresh -- the window's list, set further down
 local Launcher -- the minimap button, set further down
 
+-- Whether you have a spell now: by its ID, by the spell it replaces, and by the spell its name stands
+-- for in the spellbook (/cast goes by the name, and a talent can put another ID behind it).
+local function Known(id)
+	if not (C_SpellBook and C_SpellBook.IsSpellKnownOrInSpellBook and C_SpellBook.IsSpellKnown) then return true end
+	local function has(spell)
+		return spell and spell ~= 0 and (C_SpellBook.IsSpellKnownOrInSpellBook(spell) or C_SpellBook.IsSpellKnown(spell))
+	end
+	if has(id) then return true end
+	if C_SpellBook.FindBaseSpellByID and has(C_SpellBook.FindBaseSpellByID(id)) then return true end
+	local name = C_Spell.GetSpellName(id)
+	if not name then return true end -- not loaded yet
+	return C_Spell.GetSpellIDForSpellIdentifier and has(C_Spell.GetSpellIDForSpellIdentifier(name)) or false
+end
+
+-- The steps that can do something with your talents: a step whose spells you all lack would waste a
+-- press, so it is left out. Steps without a {spell id} (trinkets, plain text) always stay, and so
+-- does the whole sequence when none of its spells are known.
+local function LiveSteps(seq)
+	local live, spells = {}, false
+	for _, step in ipairs(seq.steps) do
+		local any, known = false, false
+		for id in step:gmatch('{(%d+)}') do
+			any = true
+			if Known(tonumber(id)) then known = true end
+		end
+		if known then spells = true end
+		if known or not any then live[#live + 1] = step end
+	end
+	return spells and live or seq.steps
+end
+
+-- What Build made of the spells you know, to see whether a change of talents matters.
+local built
+local function Signature()
+	local spec, parts = CurrentSpec(), {}
+	for key, entry in pairs(All()) do
+		if entry.seq.spec == spec then parts[#parts + 1] = key .. '=' .. table.concat(LiveSteps(entry.seq), '\n') end
+	end
+	table.sort(parts)
+	return table.concat(parts, '\n\n')
+end
+
 -- Builds this spec's buttons from their texts. Out of combat only: the attributes are protected.
 local function Build(quiet)
 	if InCombatLockdown() then
@@ -543,7 +1396,8 @@ local function Build(quiet)
 		if seq.spec == spec then
 			local button = Button(seq.name)
 			local before = table.concat(seq.before, '\n')
-			for i, step in ipairs(seq.steps) do
+			local steps = LiveSteps(seq)
+			for i, step in ipairs(steps) do
 				local macro, missing = Resolve(before ~= '' and before .. '\n' .. step or step)
 				if missing then waiting = true end
 				if #macro > MACRO_LIMIT and not quiet then
@@ -551,10 +1405,11 @@ local function Build(quiet)
 				end
 				button:SetAttribute('m' .. i, macro)
 			end
-			button:SetAttribute('count', #seq.steps)
+			button:SetAttribute('count', #steps)
 			info[seq.name] = seq
 		end
 	end
+	built = Signature()
 	ApplyKeys(spec)
 	-- Spell names can still be loading right after login: one more try a little later.
 	if waiting and not retried then
@@ -571,11 +1426,25 @@ local function ResetSteps()
 	for _, button in pairs(buttons) do button:SetAttribute('step', 1) end
 end
 
+-- A talent change comes with a burst of events: one look a moment later, out of combat, and a
+-- rebuild only when a sequence gets other steps.
+local recheck, queued = false, false
+local function Recheck()
+	queued = false
+	if InCombatLockdown() then
+		recheck = true
+		return
+	end
+	recheck = false
+	if built and Signature() ~= built then Build(true) end
+end
+
 local events = CreateFrame('Frame')
 events:RegisterEvent('ADDON_LOADED')
 events:RegisterEvent('PLAYER_LOGIN')
 events:RegisterEvent('PLAYER_REGEN_ENABLED')
 events:RegisterUnitEvent('PLAYER_SPECIALIZATION_CHANGED', 'player')
+events:RegisterEvent('SPELLS_CHANGED')
 events:RegisterEvent('CVAR_UPDATE')
 events:SetScript('OnEvent', function(_, event, arg)
 	if event == 'ADDON_LOADED' then
@@ -599,11 +1468,18 @@ events:SetScript('OnEvent', function(_, event, arg)
 		Build()
 		Launcher()
 	elseif event == 'PLAYER_REGEN_ENABLED' then
-		if pending then Build(true) end
+		if pending then Build(true) elseif recheck then Recheck() end
 		ResetSteps()
 	elseif event == 'PLAYER_SPECIALIZATION_CHANGED' then
 		retried = false
 		Build()
+	elseif event == 'SPELLS_CHANGED' then
+		if InCombatLockdown() then
+			recheck = true
+		elseif not queued then
+			queued = true
+			C_Timer.After(0.5, Recheck)
+		end
 	elseif event == 'CVAR_UPDATE' and arg == 'ActionButtonUseKeyDown' then
 		-- The key goes to the relay or straight to the button: set again out of combat.
 		if InCombatLockdown() then pending = true else ApplyKeys(CurrentSpec()) end
@@ -639,18 +1515,18 @@ local function SetKey(spec, name, key)
 end
 
 -- Imports a sequence text. Returns the sequence, or nil and the reason nothing was imported.
-local function Import(text)
+local function Import(text, edited)
 	local seq, err = Parse(text)
 	if not seq then return nil, err end
 	if not SpecInfo(seq.spec) then return nil, 'the game has no specialization with the id ' .. seq.spec end
 	for id in text:gmatch('{(%d+)}') do
 		if not C_Spell.GetSpellName(tonumber(id)) then return nil, 'the game has no spell with the id ' .. id end
 	end
-	if InCombatLockdown() then return nil, 'not in combat; import again afterwards' end
+	if InCombatLockdown() then return nil, 'not in combat, try again afterwards' end
 	SeqARKDB.sequences[Key(seq.spec, seq.name)] = text
 	Build()
 	local specName, _, className = SpecInfo(seq.spec)
-	Print(seq.name .. ' imported for ' .. className .. ' ' .. specName .. ', ' .. #seq.steps .. (#seq.steps == 1 and ' step.' or ' steps.'))
+	Print(seq.name .. (edited and ' saved for ' or ' imported for ') .. className .. ' ' .. specName .. ', ' .. #seq.steps .. (#seq.steps == 1 and ' step.' or ' steps.'))
 	return seq
 end
 
@@ -812,6 +1688,7 @@ local function Panel(name, width, height)
 end
 
 local Select -- shows a spec in the main window, set further down
+local OpenEditor -- the editor, set further down
 
 -- The paste window: import a sequence text, or show one to copy.
 local paste
@@ -931,7 +1808,7 @@ local SIDE = 240 -- width of the Class / Spec list
 local LEFT = SIDE + 16 -- left edge of the sequence list
 local ROW_H, ROW_GAP, FIRST_ROW = 58, 3, -100
 local COL_STEPS, COL_SOURCE, COL_KEY = 365, 420, 575
-local SECTION_H = 26 -- the IMPORTED / BUILT IN line above each group
+local SECTION_H = 26 -- the YOURS / BUILT IN line above each group
 local IGNORED = {
 	LSHIFT = true, RSHIFT = true, LCTRL = true, RCTRL = true, LALT = true, RALT = true,
 	LMETA = true, RMETA = true, UNKNOWN = true, PRINTSCREEN = true,
@@ -1137,7 +2014,13 @@ local function NewRow(i)
 	row.export = Btn(row, 'Export', 58, 26)
 	row.export:SetScript('OnClick', function() Paste(row.entry) end)
 	row.icon = Btn(row, 'Icon', 46, 26)
-	row.icon:SetPoint('RIGHT', row.export, 'LEFT', -6, 0)
+	row.edit = Btn(row, 'Edit', 46, 26)
+	row.edit:SetPoint('RIGHT', row.export, 'LEFT', -6, 0)
+	row.edit:SetScript('OnClick', function()
+		StopCapture()
+		OpenEditor(row.entry)
+	end)
+	row.icon:SetPoint('RIGHT', row.edit, 'LEFT', -6, 0)
 	row.icon:SetScript('OnClick', function()
 		StopCapture()
 		local macro, reason = IconMacro(row.entry.seq)
@@ -1152,7 +2035,7 @@ local function NewRow(i)
 	return row
 end
 
--- The IMPORTED and BUILT IN lines above the two groups.
+-- The YOURS and BUILT IN lines above the two groups.
 local sections = {}
 local function Section(i, label, note, y)
 	local sec = sections[i]
@@ -1238,14 +2121,16 @@ function Refresh()
 		row:SetAlpha(entry.replaced and 0.5 or 1)
 		row.name:SetText(seq.name)
 		row.title:SetText(seq.title or '')
-		row.steps:SetText(#seq.steps)
+		-- Your spec now: how many of the steps your talents leave.
+		local live = seq.spec == CurrentSpec() and #LiveSteps(seq) or #seq.steps
+		row.steps:SetText(live < #seq.steps and live .. ' / ' .. #seq.steps or #seq.steps)
 		local source, color, note
 		if entry.imported then
-			source, color = 'Imported', C.gold
+			source, color = 'Yours', C.gold
 			note = entry.replaces and ('used in place of the built-in ' .. seq.name) or nil
 		elseif entry.replaced then
 			source, color = 'Not used', C.soft
-			note = 'your imported ' .. seq.name .. ' runs instead'
+			note = 'your own ' .. seq.name .. ' runs instead'
 		else
 			source, color = 'Built in', C.soft
 		end
@@ -1259,7 +2144,7 @@ function Refresh()
 			row.key:SetEnabled(false)
 			row.key.edge:Color(C.outer)
 			row.key.label:SetTextColor(C.soft[1], C.soft[2], C.soft[3])
-			row.key.label:SetText('key on the imported')
+			row.key.label:SetText('key on your own')
 		else
 			ShowKey(row.key, keys[seq.name], Waiting(seq.spec, seq.name), own)
 		end
@@ -1276,7 +2161,7 @@ function Refresh()
 	end
 	if #imported > 0 then
 		nsec = nsec + 1
-		Section(nsec, 'IMPORTED', 'your own sequences; one with a built-in name is used in place of it', y)
+		Section(nsec, 'YOURS', 'made or imported by you; one with a built-in name is used in place of it', y)
 		y = y - SECTION_H
 		for _, entry in ipairs(imported) do Draw(entry) end
 		y = y - 8
@@ -1313,6 +2198,388 @@ function Select(spec)
 	Refresh()
 end
 
+-- The editor -------------------------------------------------------------------------------
+-- Puts a sequence together with the mouse: your spells on the right go to the end of the list, the
+-- steps on the left are dragged into order. It writes the same text the import reads, so an edited
+-- sequence is one of your own. A built-in one is never changed: you edit a copy of it.
+do
+	local ED = { w = 940, right = 340, row = 32, shown = 14, cols = 8, spellRows = 6, max = 60 }
+	-- What the choice beside a step writes between /cast and the spell.
+	local WHERE = {
+		{ label = 'Target', cond = '[nomod]' },
+		{ label = 'Yourself', cond = '[@player,nomod]' },
+		{ label = 'At the mouse', cond = '[@cursor,nomod]' },
+		{ label = 'In combat', cond = '[combat]' },
+	}
+	local QUESTION = 134400
+	local ed, draft
+	local scroll, spellScroll, dragging = 0, 0, nil
+	local Draw
+
+	-- A step line taken apart: a spell with one condition group, a trinket, or any other line.
+	local function Read(line)
+		local cond, id = line:match('^/cast%s*(%b[])%s*{(%d+)}$')
+		if not id then id = line:match('^/cast%s*{(%d+)}$') end
+		if id then return 'spell', tonumber(id), cond or '' end
+		cond, id = line:match('^/use%s*(%b[])%s*(1[34])$')
+		if not id then id = line:match('^/use%s*(1[34])$') end
+		if id then return 'trinket', tonumber(id), cond or '' end
+		return 'text'
+	end
+
+	local function Write(kind, id, cond)
+		local gap = cond ~= '' and ' ' or ''
+		if kind == 'spell' then return '/cast ' .. cond .. gap .. '{' .. id .. '}' end
+		return '/use ' .. cond .. gap .. id
+	end
+
+	local function WhereLabel(cond)
+		for _, w in ipairs(WHERE) do
+			if w.cond == cond then return w.label end
+		end
+		return cond == '' and 'Any' or 'Own'
+	end
+
+	local function Serialize(d)
+		local lines = { 'SeqARK 1', 'name ' .. d.name }
+		if d.title ~= '' then lines[#lines + 1] = 'title ' .. d.title end
+		lines[#lines + 1] = 'spec ' .. d.spec
+		if d.icon then lines[#lines + 1] = 'icon {' .. d.icon .. '}' end
+		for _, line in ipairs(d.before) do lines[#lines + 1] = 'before ' .. line end
+		for _, line in ipairs(d.steps) do lines[#lines + 1] = 'step ' .. line end
+		return table.concat(lines, '\n')
+	end
+
+	-- The spells of your class and specialization, without the passive ones.
+	local function MySpells()
+		local list, seen = {}, {}
+		local bank = Enum.SpellBookSpellBank.Player
+		for i = 1, C_SpellBook.GetNumSpellBookSkillLines() do
+			local line = C_SpellBook.GetSpellBookSkillLineInfo(i)
+			-- The first line is the general one: riding, professions and the like.
+			if line and i > 1 and not line.shouldHide and not line.isGuild and not line.offSpecID then
+				for slot = line.itemIndexOffset + 1, line.itemIndexOffset + line.numSpellBookItems do
+					local item = C_SpellBook.GetSpellBookItemInfo(slot, bank)
+					if item and item.itemType == Enum.SpellBookItemType.Spell and not item.isPassive and not item.isOffSpec
+						and not seen[item.actionID] then
+						seen[item.actionID] = true
+						list[#list + 1] = { id = item.actionID, name = item.name, icon = item.iconID }
+					end
+				end
+			end
+		end
+		return list
+	end
+
+	local function Fail(reason)
+		ed.note:SetText(reason)
+		ed.note:SetTextColor(C.red[1], C.red[2], C.red[3])
+	end
+
+	local function Add(line)
+		if #draft.steps >= ED.max then return Fail('A sequence can have ' .. ED.max .. ' steps here.') end
+		draft.steps[#draft.steps + 1] = line
+		scroll = #draft.steps
+		Draw()
+	end
+
+	-- Saves the draft as your own sequence. Returns the reason when nothing was saved.
+	local function Save()
+		local d = draft
+		d.name = ed.name:GetText():match('^%s*(.-)%s*$')
+		d.title = ed.desc:GetText():gsub('[\r\n]', ' '):match('^%s*(.-)%s*$')
+		if not d.name:match('^[%w_]+$') then return 'The name may have letters, digits and _ only.' end
+		if #d.steps == 0 then return 'Add a step first: click one of your spells.' end
+		local key = Key(d.spec, d.name)
+		if SeqARKDB.sequences[key] and key ~= d.own then return 'You already have a sequence called ' .. d.name .. '.' end
+		local seq, reason = Import(Serialize(d), true)
+		if not seq then return 'Not saved: ' .. reason .. '.' end
+		if d.own and d.own ~= key then
+			-- Renamed: the old one goes and its key moves along.
+			SeqARKDB.sequences[d.own] = nil
+			if OwnClass(d.spec) then
+				local keys = Keys(d.spec)
+				if keys[d.ownName] and not keys[d.name] then
+					keys[d.name], keys[d.ownName] = keys[d.ownName], nil
+				end
+			end
+			Build(true)
+		end
+		ed:Hide()
+		if main and main:IsShown() then Select(d.spec) end
+	end
+
+	local function Field(parent, label, y)
+		local fs = Text(parent, 14, C.soft)
+		fs:SetPoint('TOPLEFT', 12, y - 6)
+		fs:SetText(label)
+		local box = CreateFrame('EditBox', nil, parent)
+		box:SetSize(ED.right - 24 - 92, 28)
+		box:SetPoint('TOPRIGHT', -12, y)
+		box:SetAutoFocus(false)
+		box:SetFont(FONT, 14, '')
+		box:SetTextColor(C.text[1], C.text[2], C.text[3])
+		box:SetTextInsets(8, 8, 0, 0)
+		Fill(box, C.field)
+		Edge(box, C.line)
+		box:SetScript('OnEscapePressed', function(self) self:ClearFocus() end)
+		box:SetScript('OnEnterPressed', function(self) self:ClearFocus() end)
+		return box
+	end
+
+	-- The step the mouse is over while one is dragged.
+	local function DropIndex()
+		local _, y = GetCursorPosition()
+		y = y / ed.list:GetEffectiveScale()
+		local i = math.floor((ed.list:GetTop() - y) / (ED.row + 3)) + 1 + scroll
+		return math.max(1, math.min(#draft.steps, i))
+	end
+
+	local function WhereMenu(owner, i)
+		MenuUtil.CreateContextMenu(owner, function(_, root)
+			for _, w in ipairs(WHERE) do
+				root:CreateRadio(w.label, function()
+					local _, _, cond = Read(draft.steps[i])
+					return cond == w.cond
+				end, function()
+					local kind, id = Read(draft.steps[i])
+					if id then draft.steps[i] = Write(kind, id, w.cond) end
+					Draw()
+				end)
+			end
+		end)
+	end
+
+	local function StepRow(n)
+		local row = CreateFrame('Frame', nil, ed.list)
+		row:SetHeight(ED.row)
+		row:SetPoint('TOPLEFT', 0, -(n - 1) * (ED.row + 3))
+		row:SetPoint('TOPRIGHT', 0, -(n - 1) * (ED.row + 3))
+		row.back = Fill(row, C.button)
+		row.edge = Edge(row, C.black)
+		row:EnableMouse(true)
+		row:RegisterForDrag('LeftButton')
+		row:SetScript('OnDragStart', function(self)
+			dragging = self.index
+			ed.list:SetScript('OnUpdate', function()
+				local to = DropIndex()
+				if to ~= dragging then
+					table.insert(draft.steps, to, table.remove(draft.steps, dragging))
+					dragging = to
+					Draw()
+				end
+			end)
+			Draw()
+		end)
+		row:SetScript('OnDragStop', function()
+			dragging = nil
+			ed.list:SetScript('OnUpdate', nil)
+			Draw()
+		end)
+		for i = 0, 2 do
+			local grip = row:CreateTexture(nil, 'ARTWORK')
+			grip:SetSize(10, 2)
+			grip:SetPoint('LEFT', 9, 5 - i * 5)
+			grip:SetColorTexture(C.dim[1], C.dim[2], C.dim[3])
+		end
+		row.n = Text(row, 13, C.soft)
+		row.n:SetJustifyH('RIGHT')
+		row.n:SetWidth(20)
+		row.n:SetPoint('LEFT', 24, 0)
+		row.icon = row:CreateTexture(nil, 'ARTWORK')
+		row.icon:SetSize(24, 24)
+		row.icon:SetPoint('LEFT', 52, 0)
+		row.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+		row.name = Text(row, 14, C.text)
+		row.name:SetPoint('LEFT', 84, 0)
+		row.name:SetPoint('RIGHT', -140, 0)
+		row.where = Btn(row, '', 100, 22)
+		row.where:SetPoint('RIGHT', -34, 0)
+		row.where:SetScript('OnClick', function(self) WhereMenu(self, row.index) end)
+		row.del = Btn(row, 'x', 20, 20)
+		row.del:SetPoint('RIGHT', -7, 0)
+		row.del:SetScript('OnClick', function()
+			table.remove(draft.steps, row.index)
+			Draw()
+		end)
+		return row
+	end
+
+	local function SpellButton(n)
+		local size, gap = 34, 5
+		local b = CreateFrame('Button', nil, ed.side)
+		b:SetSize(size, size)
+		b:SetPoint('TOPLEFT', 12 + (n - 1) % ED.cols * (size + gap), -106 - math.floor((n - 1) / ED.cols) * (size + gap))
+		Fill(b, C.black)
+		b.icon = b:CreateTexture(nil, 'ARTWORK')
+		b.icon:SetPoint('TOPLEFT', 1, -1)
+		b.icon:SetPoint('BOTTOMRIGHT', -1, 1)
+		b.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+		Fill(b, { 1, 1, 1, 0.15 }, 'HIGHLIGHT')
+		b:SetScript('OnClick', function(self) Add(Write('spell', self.spell, '[nomod]')) end)
+		b:SetScript('OnEnter', function(self)
+			GameTooltip:SetOwner(self, 'ANCHOR_RIGHT')
+			GameTooltip:SetSpellByID(self.spell)
+			GameTooltip:Show()
+		end)
+		b:SetScript('OnLeave', function() GameTooltip:Hide() end)
+		return b
+	end
+
+	local function Make()
+		local listHeight = ED.shown * (ED.row + 3)
+		ed = Panel('SeqARKEditor', ED.w, 36 + 34 + listHeight + 10 + 50)
+		ed:SetFrameStrata('FULLSCREEN_DIALOG')
+		ed.count = Text(ed, 12, C.soft)
+		ed.count:SetPoint('TOPLEFT', 14, -47)
+		ed.list = CreateFrame('Frame', nil, ed)
+		ed.list:SetPoint('TOPLEFT', 13, -68)
+		ed.list:SetSize(ED.w - ED.right - 26, listHeight)
+		ed.list:EnableMouseWheel(true)
+		ed.list:SetScript('OnMouseWheel', function(_, delta)
+			scroll = scroll - delta
+			Draw()
+		end)
+		ed.rows = {}
+		ed.empty = Text(ed, 14, C.soft)
+		ed.empty:SetPoint('TOPLEFT', 16, -76)
+		ed.empty:SetText('No step yet. Click your spells on the right.')
+
+		local side = CreateFrame('Frame', nil, ed)
+		side:SetPoint('TOPRIGHT', -1, -36)
+		side:SetPoint('BOTTOMRIGHT', -1, 50)
+		side:SetWidth(ED.right)
+		Fill(side, C.side)
+		ed.side = side
+		ed.name = Field(side, 'Name', -12)
+		ed.desc = Field(side, 'Description', -46)
+		ed.spellHead = Text(side, 12, C.soft)
+		ed.spellHead:SetPoint('TOPLEFT', 12, -86)
+		ed.spells = {}
+		side:EnableMouseWheel(true)
+		side:SetScript('OnMouseWheel', function(_, delta)
+			spellScroll = spellScroll - delta
+			Draw()
+		end)
+		local y = -106 - ED.spellRows * 39 - 8
+		local trinkets = Text(side, 12, C.soft)
+		trinkets:SetPoint('TOPLEFT', 12, y)
+		trinkets:SetText('TRINKET')
+		for i, slot in ipairs({ 13, 14 }) do
+			local b = Btn(side, slot == 13 and 'Upper (13)' or 'Lower (14)', 153, 26)
+			b:SetPoint('TOPLEFT', 12 + (i - 1) * 161, y - 18)
+			b:SetScript('OnClick', function() Add(Write('trinket', slot, '[combat]')) end)
+		end
+		local help = Text(side, 13, C.soft)
+		help:SetPoint('TOPLEFT', 12, y - 56)
+		help:SetWidth(ED.right - 24)
+		help:SetWordWrap(true)
+		help:SetText('A step goes out on your target, on yourself or at the mouse, or in combat only. Drag the steps into order.')
+
+		ed.note = Text(ed, 13, C.soft)
+		ed.note:SetPoint('BOTTOMLEFT', 14, 19)
+		ed.note:SetPoint('RIGHT', -200, 0)
+		ed.save = Btn(ed, 'Save', 80, 28, 'gold')
+		ed.save:SetPoint('BOTTOMRIGHT', -15, 11)
+		ed.save:SetScript('OnClick', function()
+			local reason = Save()
+			if reason then Fail(reason) end
+		end)
+		ed.cancel = Btn(ed, 'Cancel', 80, 28)
+		ed.cancel:SetPoint('RIGHT', ed.save, 'LEFT', -6, 0)
+		ed.cancel:SetScript('OnClick', function() ed:Hide() end)
+		ed:SetScript('OnHide', function()
+			dragging = nil
+			ed.list:SetScript('OnUpdate', nil)
+		end)
+	end
+
+	function Draw()
+		local current = draft.spec == CurrentSpec()
+		scroll = math.max(0, math.min(scroll, #draft.steps - ED.shown))
+		local live = 0
+		for _, line in ipairs(draft.steps) do
+			local kind, id = Read(line)
+			if kind ~= 'spell' or not current or Known(id) then live = live + 1 end
+		end
+		ed.count:SetText('STEPS · ' .. #draft.steps .. (live < #draft.steps and ', ' .. live .. ' of them run' or ''))
+		ed.empty:SetShown(#draft.steps == 0)
+		for n = 1, ED.shown do
+			local i = n + scroll
+			local line = draft.steps[i]
+			local row = ed.rows[n]
+			if line and not row then
+				row = StepRow(n)
+				ed.rows[n] = row
+			end
+			if row then row:SetShown(line ~= nil) end
+			if line then
+				local kind, id, cond = Read(line)
+				local missing = kind == 'spell' and current and not Known(id)
+				row.index = i
+				row.n:SetText(i)
+				local name = line
+				if kind == 'spell' then
+					name = C_Spell.GetSpellName(id) or ('Spell ' .. id)
+				elseif kind == 'trinket' then
+					name = id == 13 and 'Upper trinket' or 'Lower trinket'
+				end
+				row.name:SetText(name .. (missing and '  |cffbab5a8you do not have it, left out|r' or ''))
+				row.icon:SetTexture(kind == 'spell' and C_Spell.GetSpellTexture(id)
+					or kind == 'trinket' and GetInventoryItemTexture('player', id) or QUESTION)
+				row.where:SetShown(kind ~= 'text')
+				row.where:SetText(kind ~= 'text' and WhereLabel(cond) or '')
+				row:SetAlpha(missing and 0.5 or 1)
+				local held = dragging == i
+				local back = held and C.selected or C.button
+				row.back:SetColorTexture(back[1], back[2], back[3])
+				row.edge:Color(held and C.gold or C.black)
+			end
+		end
+
+		local spells = current and draft.spells or {}
+		ed.spellHead:SetText(current and 'YOUR SPELLS' or 'Your spells show when you play this specialization.')
+		local rows = math.ceil(#spells / ED.cols)
+		spellScroll = math.max(0, math.min(spellScroll, rows - ED.spellRows))
+		for n = 1, ED.cols * ED.spellRows do
+			local spell = spells[n + spellScroll * ED.cols]
+			local b = ed.spells[n]
+			if spell and not b then
+				b = SpellButton(n)
+				ed.spells[n] = b
+			end
+			if b then b:SetShown(spell ~= nil) end
+			if spell then
+				b.spell = spell.id
+				b.icon:SetTexture(spell.icon)
+			end
+		end
+	end
+
+	-- Opens the editor on a sequence of the list, or on an empty one for a spec.
+	function OpenEditor(entry, spec)
+		if not ed then Make() end
+		local seq = entry and entry.seq
+		draft = {
+			spec = seq and seq.spec or spec, name = seq and seq.name or '', title = seq and seq.title or '', icon = seq and seq.icon,
+			before = {}, steps = {}, spells = MySpells(),
+			own = entry and entry.imported and Key(seq.spec, seq.name) or nil, ownName = seq and seq.name,
+		}
+		for i, line in ipairs(seq and seq.before or { '/targetenemy [noharm][dead]' }) do draft.before[i] = line end
+		for i, line in ipairs(seq and seq.steps or {}) do draft.steps[i] = line end
+		scroll, spellScroll, dragging = 0, 0, nil
+		local specName, _, className = SpecInfo(draft.spec)
+		ed.title:SetText((seq and 'Edit: ' .. seq.name or 'New sequence') .. ' - ' .. (className or '') .. ', ' .. (specName or ''))
+		ed.name:SetText(draft.name)
+		ed.desc:SetText(draft.title)
+		ed.note:SetTextColor(C.soft[1], C.soft[2], C.soft[3])
+		ed.note:SetText(seq and not entry.imported
+			and 'Saved under this name, your copy runs in place of the built-in one and has its key.' or '')
+		ed:Show()
+		Draw()
+	end
+end
+
 local function Header(label, x)
 	local fs = Text(main, 12, C.soft)
 	fs:SetPoint('TOPLEFT', LEFT + x, -74)
@@ -1322,7 +2589,7 @@ end
 
 local function OpenMain()
 	if not main then
-		main = Panel('SeqARKMain', 1160, 300)
+		main = Panel('SeqARKMain', 1220, 300)
 		main.title:SetText('SeqARK')
 		local side = main:CreateTexture(nil, 'BACKGROUND', nil, 1)
 		side:SetPoint('TOPLEFT', 1, -36)
@@ -1357,10 +2624,10 @@ local function OpenMain()
 		line:SetColorTexture(0, 0, 0)
 		main.empty = Text(main, 13, C.soft)
 		main.empty:SetPoint('TOPLEFT', LEFT + 10, -108)
-		main.empty:SetText('No sequence for this specialization yet. Import one.')
+		main.empty:SetText('No sequence for this specialization yet. Make a new one or import one.')
 		main.hint = Text(main, 13, C.soft)
 		main.hint:SetPoint('BOTTOMLEFT', LEFT, 19)
-		main.hint:SetPoint('RIGHT', -120, 0)
+		main.hint:SetPoint('RIGHT', -230, 0)
 		local import = Btn(main, 'Import...', 90, 28, 'gold')
 		import:SetPoint('BOTTOMRIGHT', -15, 12)
 		import:SetScript('OnClick', function()
@@ -1368,6 +2635,14 @@ local function OpenMain()
 			notice = nil
 			Refresh()
 			Paste()
+		end)
+		local new = Btn(main, 'New sequence', 104, 28)
+		new:SetPoint('RIGHT', import, 'LEFT', -6, 0)
+		new:SetScript('OnClick', function()
+			StopCapture()
+			notice = nil
+			Refresh()
+			if selected then OpenEditor(nil, selected) end
 		end)
 		-- Takes the next key press while a key field waits for one.
 		capture = CreateFrame('Frame', nil, main)

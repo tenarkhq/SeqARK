@@ -6,7 +6,7 @@
 
 SeqARK puts a rotation on one key. A sequence is a list of steps, and every step is a whole macro line of its own, with conditions like `[nomod]` or `[combat]`. Each press runs the next step; after the last step it starts over, and after combat every sequence starts from step 1 again.
 
-It comes with built-in sequences for several specializations, and you can write, import and export your own in a short text format.
+It comes with built-in sequences for the damage specializations of 12 classes, and you can write, import and export your own in a short text format.
 
 ## Download
 
@@ -23,7 +23,9 @@ Download the zip from the [Releases](https://github.com/tenarkhq/seqark/releases
 
 - **One key, the next step:** bind a sequence to any key in the SeqARK window. While SeqARK holds the key it wins over the action bar button of that key; clear it and the key belongs to the action bar again
 - **Cast on key down:** with the game's "cast on key down" setting on, the step goes out when you press the key; with it off, when you release it
-- **Built-in sequences** for Retribution Paladin, Unholy and Frost Death Knight, Havoc and Devourer Demon Hunter, Enhancement and Elemental Shaman. Built-in sequences for the other classes and specializations are under development
+- **Built-in sequences** for 25 damage specializations of 12 classes: Death Knight, Demon Hunter, Druid, Hunter, Mage, Monk, Paladin, Priest, Rogue, Shaman, Warlock and Warrior
+- **Editor:** make a sequence with the mouse from your own spells, or edit a copy of a built-in one
+- **Follows your talents:** a step whose spell you do not have is left out, so it does not waste a key press
 - **Your own sequences:** import them as text, export any sequence to share it, delete the ones you no longer need. An imported sequence with the name of a built-in one is used in its place, and the built-in one gets its key back when you delete the import
 - **Icon button:** makes a macro that shows the sequence's spell, to put on the action bar slot of the same key
 - **Safe on a mount:** on a mount, in a vehicle with an override bar (skyriding, quest vehicles) or in a pet battle SeqARK lets go of its keys, so their own buttons work; the keys come back afterwards, also in combat
@@ -36,9 +38,9 @@ Download the zip from the [Releases](https://github.com/tenarkhq/seqark/releases
 ![The SeqARK window](assets/window.png)
 
 - Class and specialization on the left: the classes and specs that have sequences, and your current spec always
-- The chosen spec's sequences on the right in two groups, **IMPORTED** and **BUILT IN**, with the number of steps, the source and the key
+- The chosen spec's sequences on the right in two groups, **YOURS** and **BUILT IN**, with the number of steps, the source and the key
 - Click a key field and press a key to bind it; right-click it to clear it. Keys are saved per character and specialization, and you can set them for the other specs of your class too
-- Icon and Export buttons on every sequence, Delete on the imported ones, and an Import window that tells you why a text could not be imported
+- Icon, Edit and Export buttons on every sequence, Delete on your own ones, a New sequence button, and an Import window that tells you why a text could not be imported
 
 ## Built-in sequences
 
@@ -49,14 +51,20 @@ Download the zip from the [Releases](https://github.com/tenarkhq/seqark/releases
 - **Demon Hunter, Devourer (Annihilator):** one order for single target and AoE; it waits while Void Ray channels, so a key press does not cut the channel short
 - **Shaman, Enhancement (Stormbringer):** ST for 1-2 targets, AE for 3+ targets
 - **Shaman, Elemental (Farseer):** ST for one target, AE for 2+ targets with Earthquake at the mouse cursor
+- **Warrior, Arms and Fury (Slayer)**
+- **Hunter, Beast Mastery (Pack Leader), Marksmanship (Sentinel) and Survival (Sentinel):** Marksmanship's Volley goes to the mouse cursor
+- **Rogue, Assassination (Deathstalker), Outlaw (Trickster) and Subtlety (Trickster)**
+- **Priest, Shadow (Archon)**
+- **Mage, Arcane (Sunfury), Fire (Sunfury) and Frost (Frostfire):** Fire's Flamestrike and Meteor go to the mouse cursor
+- **Warlock, Affliction (Soul Harvester), Demonology (Diabolist) and Destruction (Diabolist):** Destruction's Cataclysm and Summon Infernal go to the mouse cursor
+- **Monk, Windwalker (Conduit of the Celestials)**
+- **Druid, Balance (Elune's Chosen) and Feral (Druid of the Claw)**
 
-The Death Knight, Demon Hunter and Shaman orders are measured on the talent builds the top Mythic+ players use. With other talents some steps do nothing.
-
-**Coming:** built-in sequences for the other classes and specializations are under development.
+From Warrior to Druid every specialization has ST for 1-2 targets and AE for 3+ targets. The orders are measured in SimC, all but Retribution's on the talent builds the top Mythic+ players use. With other talents the steps you do not have a spell for are left out.
 
 ## Writing your own
 
-A sequence is plain text:
+Click **New sequence**, or **Edit** on a sequence, and click your spells into a list; drag the steps into order and save. A sequence can also be written as plain text and imported:
 
 ```
 SeqARK 1
